@@ -82,11 +82,11 @@ const VER = '20261008';
     if (D.mode === 'company') {
       const c = D.company, b = [];
       document.title = c.name + '｜' + C.SITE_NAME;
-      /* QRから開いた時：読み取りはGASで記録済み → HP、なければGoogleプロフィール（地図欄のURL）、なければInstagramへそのまま移動
+      /* QRから開いた時：読み取りはGASで記録済み → Googleプロフィール（地図欄のURL）、なければInstagram、なければHPへそのまま移動
          （一覧から開いた時と ?view=card の時は、今までどおり紹介カードを表示） */
       if (from !== 'list' && qs.get('view') !== 'card') {
         const mapUrl = /^https?:/.test(c.map || '') ? c.map : '';
-        const go = c.hp || mapUrl || c.insta;
+        const go = mapUrl || c.insta || c.hp;
         if (go) {
           app.innerHTML = `<div class="load"><div class="spin"></div>${esc(c.name)}のページへ移動しています…<br><a href="${esc(go)}">移動しない時はこちら</a></div>`;
           location.replace(go);
